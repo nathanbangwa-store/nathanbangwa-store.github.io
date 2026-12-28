@@ -1,10 +1,10 @@
 # nathanbangwa-store.github.io
 
-Site personnel et boutique de Nathan Bangwa, servi par GitHub Pages à `https://nathanbangwa-store.github.io` une fois la publication décidée par Nathan.
+Site de Nathan Bangwa's Store, servi par GitHub Pages à `https://nathanbangwa-store.github.io` une fois la publication décidée par Nathan.
 
 - **Contenu** : une seule page statique, `index.html` (HTML et CSS, sans outil de construction).
 - **Inspiration** : la présentation de johnlennox.org, pour la structure seulement ; aucun texte, image, logo ni marque n'en est repris.
-- **Charte** : outremer `#1F2C7A`, corail `#E8553A`, polices Fraunces et Inter (proposition, NB243-005).
+- **Charte** : tirée de la bannière « Apprendre l'IA, par la pratique. » : bleu profond `#1E3A8A`, cercles lumineux, fines barres blanches, pêche `#F4A261` des fiches produits ; polices Plus Jakarta Sans et Inter (NB243-005).
 - **Pilotage** : règles, décisions et suivi dans [`nb243-copilot`](https://github.com/nathanbangwa-store/nb243-copilot) (dépôt privé). Ce dépôt est le seul dépôt public du Store (DEC-008).
 
 ## Règles propres à ce dépôt
