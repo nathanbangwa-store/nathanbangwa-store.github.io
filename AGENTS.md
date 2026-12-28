@@ -4,7 +4,7 @@
 
 ## Ce dépôt
 - Site personnel et boutique de Nathan, public par exception (DEC-008), servi par GitHub Pages.
-- Une seule page : `index.html`. Pas de build, pas de dépendance.
+- Pages : `index.html` et `produits/<code>.html`, styles dans `assets/style.css`. Pas de build, pas de dépendance. Les achats passent par Fondeka en attendant la plateforme du Store.
 
 ## Rappels
 - Tout commit devient public : rien de confidentiel, aucune donnée de tiers, aucun identifiant.
