@@ -10,7 +10,7 @@ Site personnel et boutique de Nathan Bangwa, servi par GitHub Pages à `https://
 ## Règles propres à ce dépôt
 
 - Tout ce qui entre ici devient public : n'y mettre que ce que Nathan a décidé de publier (invariants I1, I10).
-- Rien de l'œuvre sur le Christ et la Science n'y entre sans l'accord écrit de Nathan.
+- Aucun contenu de l'œuvre de Nathan n'y entre sans son accord écrit.
 - Branche et PR pour chaque changement ; Nathan fusionne.
 
 ## Licence
