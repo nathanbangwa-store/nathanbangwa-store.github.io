@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Bangwa · Boutique</title>
+<meta name="claude:search" content="Première version, en brouillon, du site personnel et de la boutique de Nathan Bangwa : foi, science et intelligence artificielle. On y parcourt un livre à paraître, les formations, le laboratoire et la boutique. Bandeau bleu outremer, ciel étoilé en illustration, accent corail.">
+<meta name="description" content="Nathan Bangwa : foi, science et intelligence artificielle. Livres, formations, conférences et ressources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2C7A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+--sea:#1F2C7A;--sea-deep:#141C52;--coral:#E8553A;--coral-soft:#FF8A70;
+--bg:light-dark(#FBFAF7,#0F1433);--card:light-dark(#FFFFFF,#18205A);--ink:light-dark(#151A33,#EEF0FA);
+--soft:light-dark(#454B66,#C3C8E6);--line:light-dark(#E3E1DA,#2A336F);--mist:light-dark(#E8EBF7,#1B2463);
+--head:'Fraunces',Georgia,serif;--body:'Inter',system-ui,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 15px var(--body)}
+.btn.main{background:var(--coral);color:#fff}
+.btn.main:hover{background:#C9432B}
+.btn.ghost{border-color:currentColor;background:none;color:inherit}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral-soft);outline-offset:3px}
+.draft{font-size:13px;color:var(--soft)}
+.hole{background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--coral) 10%,transparent) 8px 16px);border:1.5px dashed color-mix(in srgb,var(--coral) 60%,transparent);border-radius:8px;padding:2px 8px}
+
+/* Saison */
+.season{background:var(--sea-deep);color:#E8EBF7;font-size:14px;text-align:center;padding:8px 16px}
+.season b{color:var(--coral-soft);font-weight:600}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.mark{font:700 22px var(--head);text-decoration:none;white-space:nowrap}
+.mark span{color:var(--coral-soft)}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1}
+nav a{text-decoration:none;font-size:15px;opacity:.9;padding:10px 0}
+nav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:860px){nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}nav a{flex:none}}
+
+/* Ouverture */
+.hero{background:var(--sea);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:48px;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:.25em}
+.hero .lead{font-size:19px;color:#D9DDF3}
+.hero .who{font-size:16px;color:#C3C8E6;margin-bottom:24px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.sky{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sky{max-height:300px}}
+
+/* Sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card .tag{font-size:13px;font-weight:600;color:var(--coral)}
+.card .price{font:700 20px var(--head);margin-top:auto;padding-top:10px}
+.card .btn{align-self:flex-start;margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.book{aspect-ratio:3/4;max-width:300px;border-radius:6px 14px 14px 6px;background:linear-gradient(160deg,var(--sea),var(--sea-deep));color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -18px rgba(20,28,82,.6)}
+.book b{font:700 30px/1.05 var(--head)}
+.book small{color:var(--coral-soft);font-weight:600}
+.band{background:var(--mist)}
+.quote{background:var(--sea);color:#fff;text-align:center}
+.quote blockquote{font:500 clamp(24px,3.4vw,34px)/1.3 var(--head);margin:0 auto 12px;max-width:30ch}
+.videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.video{flex:0 0 min(80%,320px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,var(--sea),#3A47A8);color:#fff;display:flex;align-items:flex-end;padding:16px;font-weight:600;position:relative}
+.video::before{content:"";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat}
+.news{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.news input{flex:1 1 240px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:16px var(--body)}
+footer{background:var(--sea-deep);color:#C3C8E6;padding:48px 0 32px;font-size:15px}
+footer .grid{margin-bottom:28px}
+footer h3{color:#fff;font-size:18px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:#fff}
+@media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3.5s ease-in-out infinite}.twinkle:nth-child(odd){animation-delay:1.4s}@keyframes tw{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+
+<div class="season">Joyeuses fêtes et <b>belle année 2027</b> · thème de saison jusqu'au 9 janvier</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Nathan <span>Bangwa</span></a>
+    <nav aria-label="Menu principal">
+      <a href="#livres">Livres</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#formations">Formations</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#apropos">À propos</a>
+      <a href="#nouvelles">S'abonner</a>
+    </nav>
+    <a class="btn main" href="#boutique">Voir la boutique</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Foi, science et intelligence artificielle</h1>
+      <p class="lead"><span class="hole">Ta phrase d'accroche, dans tes mots</span></p>
+      <p class="who">Nathan Ilunga Lubaba Bangwa, fondateur d'AI Agentic Labs et d'AI Endless Bootcamp.</p>
+      <div class="acts">
+        <a class="btn main" href="#boutique">Découvrir la boutique</a>
+        <a class="btn ghost" href="#formations">Se former</a>
+      </div>
+    </div>
+    <svg class="sky" viewBox="0 0 520 420" role="img" aria-label="Ciel étoilé traversé d'orbites, avec une constellation en forme de croix">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3A47A8"/><stop offset="1" stop-color="#1F2C7A"/></radialGradient>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD8CC"/><stop offset=".45" stop-color="#FF8A70"/><stop offset="1" stop-color="#E8553A" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="520" height="420" rx="28" fill="url(#g)"/>
+      <g fill="none" stroke="#C3C8E6" stroke-opacity=".35">
+        <ellipse cx="260" cy="210" rx="210" ry="70" transform="rotate(-18 260 210)"/>
+        <ellipse cx="260" cy="210" rx="150" ry="150" stroke-dasharray="3 7"/>
+        <ellipse cx="260" cy="210" rx="235" ry="105" transform="rotate(22 260 210)"/>
+      </g>
+      <circle cx="260" cy="210" r="70" fill="url(#sun)"/>
+      <g stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.6">
+        <line x1="260" y1="95" x2="260" y2="325"/>
+        <line x1="190" y1="165" x2="330" y2="165"/>
+      </g>
+      <g fill="#fff">
+        <circle class="twinkle" cx="260" cy="95" r="5"/><circle class="twinkle" cx="260" cy="165" r="6"/><circle class="twinkle" cx="190" cy="165" r="4.5"/>
+        <circle class="twinkle" cx="330" cy="165" r="4.5"/><circle class="twinkle" cx="260" cy="245" r="3.5"/><circle class="twinkle" cx="260" cy="325" r="5"/>
+        <circle cx="70" cy="60" r="2"/><circle cx="120" cy="330" r="1.6"/><circle cx="440" cy="80" r="2.2"/><circle cx="470" cy="300" r="1.6"/>
+        <circle cx="390" cy="370" r="2"/><circle cx="60" cy="230" r="1.4"/><circle cx="160" cy="40" r="1.4"/><circle cx="350" cy="40" r="1.6"/>
+      </g>
+      <circle cx="455" cy="135" r="9" fill="#FF8A70"/>
+      <circle cx="85" cy="290" r="6" fill="#E8EBF7"/>
+    </svg>
+  </div>
+</div>
+
+<section id="livres" class="band">
+  <div class="wrap split">
+    <div class="book"><small>À paraître</small><b>Everyone Can Cook AI</b><span>Nathan Bangwa</span></div>
+    <div>
+      <h2>Un livre à paraître : Everyone Can Cook AI</h2>
+      <p>Le livre est en cours d'écriture. <span class="hole">Sa présentation en deux phrases</span></p>
+      <p class="draft">Prix, format (papier, numérique) et date de parution : à fixer.</p>
+      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn main" href="#nouvelles">Être prévenu de la sortie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boutique">
+  <div class="wrap">
+    <h2>La boutique</h2>
+    <p>Livres, formations, accompagnement et conférences. Les prix et le paiement sont à décider avant la mise en ligne.</p>
+    <div class="grid" id="shop"></div>
+    <p class="draft" style="margin-top:16px">Exemples de contenu, à confirmer : aucune offre n'est en vente sur cette version.</p>
+  </div>
+</section>
+
+<section id="formations" class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Se former avec AI Endless Bootcamp</h2>
+      <p>Des cohortes mensuelles en intelligence artificielle, en technique et en business, qui démarrent chaque premier lundi du mois.</p>
+      <a class="btn main" href="https://aiendlessbootcamp.github.io">Voir les modules</a>
+    </div>
+    <div>
+      <h2>La recherche avec AI Agentic Labs</h2>
+      <p>Un laboratoire de recherche appliquée en IA agentique et en modèles du monde.</p>
+      <a class="btn ghost" href="https://aigenticlabs.github.io">Découvrir le laboratoire</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>Vidéos et interventions</h2>
+    <p class="draft">Emplacements pour tes conférences, cours filmés et entretiens, quand tu choisiras lesquels montrer.</p>
+    <div class="videos" id="vids"></div>
+  </div>
+</section>
+
+<div class="quote"><section style="border:0">
+  <div class="wrap">
+    <blockquote><span class="hole" style="border-color:#FF8A70">Une phrase de toi, que tu choisis</span></blockquote>
+    <p style="margin:0 auto;color:#C3C8E6">Nathan Bangwa</p>
+  </div>
+</section></div>
+
+<section id="apropos">
+  <div class="wrap split">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Emplacement de la photo" style="max-width:300px;width:100%">
+      <rect width="300" height="300" rx="150" fill="var(--mist)"/>
+      <text x="150" y="170" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="72" font-weight="700" fill="var(--sea)">NB</text>
+      <text x="150" y="215" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="var(--soft)">ta photo ici</text>
+    </svg>
+    <div>
+      <h2>À propos</h2>
+      <p>Nathan Ilunga Lubaba Bangwa a fondé AI Agentic Labs et AI Endless Bootcamp en juillet 2026. Il a été Microsoft Student Partner puis Microsoft Learn Student Ambassador, et a travaillé avec Prtech, Exonus et le Centre d'Excellence Salama.</p>
+      <p><span class="hole">Ta biographie, dans tes mots</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="nouvelles" class="band">
+  <div class="wrap">
+    <h2>Recevoir les nouvelles</h2>
+    <p>Parutions, nouvelles formations et conférences, une fois par mois.</p>
+    <form class="news" id="nf">
+      <input id="nf-mail" type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail">
+      <button class="btn main" type="submit">S'abonner</button>
+    </form>
+    <p class="draft" id="nf-msg">Inscription pas encore branchée : outil à choisir (par exemple un formulaire Tally).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><h3>Nathan Bangwa</h3><p>Foi, science et intelligence artificielle.</p></div>
+      <div><h3>Ressources</h3><a href="#livres">Livres</a><a href="#videos">Vidéos</a></div>
+      <div><h3>Liens</h3><a href="https://aiendlessbootcamp.github.io">AI Endless Bootcamp</a><a href="https://aigenticlabs.github.io">AI Agentic Labs</a><a href="https://www.linkedin.com/in/nathanbangwa243/">LinkedIn</a></div>
+    </div>
+    <p style="margin:0">© 2026 Nathan Bangwa. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const shop=[
+    {tag:'Livre',t:'Everyone Can Cook AI',d:'Édition numérique et papier, à la parution.',p:'Prix à fixer'},
+    {tag:'Formation',t:'Modules AI Endless Bootcamp',d:'Cohortes de 20 heures, en ligne et en présentiel.',p:'Dès 120 $',href:'https://aiendlessbootcamp.github.io'},
+    {tag:'Accompagnement',t:'Labs Coffee',d:'Un échange pour cadrer un projet d\'IA agentique dans votre entreprise.',p:'Tarif à fixer'},
+    {tag:'Conférence',t:'Intervention sur demande',d:'Foi, science et IA, pour une église, une école ou une entreprise.',p:'Sur devis'}
+  ];
+  document.getElementById('shop').innerHTML=shop.map(s=>`<div class="card"><span class="tag">${s.tag}</span><h3>${s.t}</h3><p>${s.d}</p><span class="price">${s.p}</span>${s.href?`<a class="btn ghost" href="${s.href}">En savoir plus</a>`:'<span class="btn ghost" aria-disabled="true" style="opacity:.6;cursor:default">Bientôt</span>'}</div>`).join('');
+  const vids=['Conférence','Cours filmé','Entretien','Débat'];
+  document.getElementById('vids').innerHTML=vids.map(v=>`<div class="video">${v} · à venir</div>`).join('');
+  document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nf-msg').textContent="Merci. L'inscription n'est pas encore branchée sur cette version : rien n'a été enregistré.";});
+}
+</script>
+</body>
+</html>
