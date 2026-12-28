@@ -1,0 +1,9 @@
+#!/bin/sh
+# nb243 (invariant I6) : aucun document personnel ni donnée de tiers dans Git
+files=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)([^/]*-confidential|\.private)/')
+if [ -n "$files" ]; then
+  echo "Commit refusé (I6) : ces fichiers viennent d'un dossier *-confidential ou .private. Ils restent hors de Git." >&2
+  echo "$files" >&2
+  exit 1
+fi
+exit 0
